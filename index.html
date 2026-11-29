@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<title>Estrada para Fortim</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0aa3a8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fortim">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: phone app of vacation postcards — a sea-to-sunset hero, white rounded cards floating on a pale aqua ground, coral for action, sun yellow for "today", bottom tab bar. */
+:root{
+  --bg:#eef7f6; --surface:#ffffff; --fg:#10302f; --muted:#5a7472; --line:#d5e7e5;
+  --sea:#0aa3a8; --deep:#075e6b; --coral:#ff6b4a; --coral-ink:#ffffff; --sun:#ffc93c; --sun-ink:#3d2a00;
+  --sign:#075e6b; --sign-fg:#ffffff; --warn:#c2410c; --ok:#0f8a5f;
+  --hero1:#0aa3a8; --hero2:#2bb6c9; --hero3:#ff9a5a; --shadow:0 8px 24px rgba(7,94,107,.10);
+  --display:"Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#071a1c; --surface:#0e2a2d; --fg:#e4f4f2; --muted:#8fb3b0; --line:#1d4145;
+  --sea:#2cc4c9; --deep:#0b4a55; --coral:#ff7d5e; --coral-ink:#1a0a05; --sun:#ffd25c; --sun-ink:#2a1d00;
+  --sign:#0b4a55; --sign-fg:#ffffff; --warn:#fb923c; --ok:#34d399;
+  --hero1:#05535c; --hero2:#0a7d87; --hero3:#c4573a; --shadow:0 8px 24px rgba(0,0,0,.35); color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#071a1c; --surface:#0e2a2d; --fg:#e4f4f2; --muted:#8fb3b0; --line:#1d4145;
+  --sea:#2cc4c9; --deep:#0b4a55; --coral:#ff7d5e; --coral-ink:#1a0a05; --sun:#ffd25c; --sun-ink:#2a1d00;
+  --sign:#0b4a55; --sign-fg:#ffffff; --warn:#fb923c; --ok:#34d399;
+  --hero1:#05535c; --hero2:#0a7d87; --hero3:#c4573a; --shadow:0 8px 24px rgba(0,0,0,.35); color-scheme:dark }
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--fg)}
+body{font-family:var(--body);font-size:15px;line-height:1.45;padding-block:0 calc(88px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hero{margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px);background:linear-gradient(160deg,var(--hero1) 0%,var(--hero2) 55%,var(--hero3) 100%);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{position:relative;padding-block:0 54px;display:flex;flex-direction:column;gap:6px}
+.hero .sunball{position:absolute;right:-30px;top:-10px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,var(--sun) 0 45%,transparent 46%);opacity:.9}
+.hero svg.waves{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:40px;display:block}
+.hero svg.waves path{fill:var(--bg)}
+.hero .eyebrow{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+h1{font-family:var(--display);font-weight:800;font-size:40px;line-height:1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.sub{font-size:14px;opacity:.95}
+.hero .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.hero .chip{background:rgba(255,255,255,.2);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600}
+h2{font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:-.01em;margin:6px 0 12px;text-wrap:balance}
+h3{font-family:var(--display);font-weight:600;font-size:21px;margin:0 0 6px}
+.label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0;box-shadow:var(--shadow)}
+.stack{display:flex;flex-direction:column;gap:14px}
+.sign{background:linear-gradient(135deg,var(--deep),var(--sea));color:#fff;border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.sign::after{content:"";position:absolute;right:-40px;bottom:-40px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.08)}
+.sign .route{font-family:var(--display);font-weight:800;font-size:25px;line-height:1.1;letter-spacing:-.01em}
+.sign .meta{display:flex;gap:10px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.sign .meta span{background:rgba(255,255,255,.16);border-radius:12px;padding:6px 10px;font-family:var(--display);font-weight:600;font-size:18px}
+.br{display:inline-block;font-weight:700;font-size:11px;background:#fff;color:var(--deep);border-radius:6px;padding:1px 6px;margin-right:4px;letter-spacing:.02em}
+.today-tag{background:var(--sun);color:var(--sun-ink);font-weight:700;font-size:12px;border-radius:999px;padding:3px 11px;align-self:flex-start}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{font:inherit;font-weight:600;font-size:14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:10px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.primary,button.primary{background:var(--coral);border-color:var(--coral);color:var(--coral-ink);box-shadow:0 6px 16px color-mix(in srgb,var(--coral) 35%,transparent)}
+.btn.sea{background:var(--sea);border-color:var(--sea);color:#fff}
+button:focus-visible,.btn:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.row > *{min-width:0}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+ul.clean{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.sched li{display:grid;grid-template-columns:86px 1fr;gap:10px}
+.sched .t{font-family:var(--display);font-weight:600;font-size:17px;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--muted)}
+.warn{color:var(--warn);font-size:13px}
+details{border-top:1px solid var(--line);padding-top:10px}
+details:first-of-type{border-top:0;padding-top:0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--display);font-size:22px;color:var(--muted)}
+details[open] summary::after{content:"–"}
+.day-list .card{gap:6px}
+.pill{display:inline-block;font-size:11px;font-weight:600;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted)}
+.pill.done{border-color:var(--ok);color:var(--ok)}
+.pill.now{border-color:var(--sun);background:var(--sun);color:var(--sun-ink)}
+.opt{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.opt:first-child{border-top:0;padding-top:0}
+.opt input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--sign)}
+.opt .cost{font-size:13px;color:var(--deep);font-weight:600}
+:root[data-theme="dark"] .opt .cost{color:var(--ok)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .opt .cost{color:var(--ok)}}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+td.num{text-align:right}
+a{color:var(--sea)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));z-index:5}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--muted);text-decoration:none;padding:6px 2px;border-radius:8px}
+nav.tabs a svg{width:22px;height:22px}
+nav.tabs a[aria-current="page"]{color:var(--sea);background:color-mix(in srgb,var(--sea) 14%,transparent)}
+.gps{display:flex;flex-direction:column;gap:6px}
+.progress{height:8px;border-radius:999px;background:var(--line);overflow:hidden}
+.progress > i{display:block;height:100%;background:linear-gradient(90deg,var(--sea),var(--sun),var(--coral))}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0}
+.hero.compact .eyebrow,.hero.compact .chips,.hero.compact #clock{display:none}
+.hero.compact .wrap{padding-bottom:40px}
+.hero.compact h1{font-size:28px}
+.hero.compact .sunball{width:96px;height:96px;top:-18px;right:-20px}
+a.daycard{text-decoration:none;color:inherit;gap:8px}
+a.daycard:active{transform:scale(.99)}
+.dc-route{font-family:var(--display);font-weight:800;font-size:22px;line-height:1.15;letter-spacing:-.01em}
+.dc-meta{display:flex;gap:6px;flex-wrap:wrap}
+.dc-meta span{background:color-mix(in srgb,var(--sea) 14%,transparent);color:var(--deep);border-radius:999px;padding:3px 10px;font-weight:600;font-size:13px}
+:root[data-theme="dark"] .dc-meta span{color:var(--sea)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .dc-meta span{color:var(--sea)}}
+.sched.small{font-size:13px}
+.sched.small li{grid-template-columns:56px 1fr;gap:8px}
+.sched.small .t{font-size:13px}
+.dc-go{color:var(--coral);font-weight:700;font-size:14px;margin-top:2px}
+.back{display:inline-block;margin-top:14px;color:var(--sea);font-weight:600;text-decoration:none}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important}}
+</style>
+
+</head>
+<body>
+<header class="hero">
+  <div class="sunball" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="eyebrow">Férias de verão · de carro</div>
+    <h1>Estrada para Fortim</h1>
+    <div class="sub">Cátia e Gil · 19/12/2026 a 06/01/2027</div>
+    <div class="chips"><span class="chip">2.911 km na ida</span><span class="chip">11 noites em Fortim</span><span class="chip">Kite no Canto da Barra</span></div>
+    <div class="sub" id="clock"></div>
+  </div>
+  <svg class="waves" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C180,80 360,0 540,30 C720,60 900,10 1080,35 C1260,60 1350,30 1440,40 L1440,80 L0,80 Z"/></svg>
+</header>
+<div class="wrap"><main id="view"></main></div>
+
+<nav class="tabs" aria-label="Seções">
+  <a href="#hoje" data-tab="hoje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg>Hoje</a>
+  <a href="#ida" data-tab="ida"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Ida</a>
+  <a href="#fortim" data-tab="fortim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 18c2 0 2-1.5 4-1.5S8 18 10 18s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M12 3v11M12 3l6 7h-6"/></svg>Fortim</a>
+  <a href="#volta" data-tab="volta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Volta</a>
+  <a href="#opcoes" data-tab="opcoes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Opções</a>
+</nav>
+
+<script>
+// ---------- Dados do roteiro (TomTom, 29/11/2026) ----------
+const P = {
+  sp:[-23.5487,-46.6383,"São Paulo"], diam:[-18.2416,-43.6019,"Diamantina"], sal:[-16.1689,-42.2899,"Salinas"],
+  feira:[-12.2545,-38.9543,"Feira de Santana"], canudos:[-9.9354,-39.0949,"Parque Estadual de Canudos"],
+  salg:[-8.0749,-39.1212,"Salgueiro"], pousada:[-4.423067,-37.777641,"Barra Beach House"],
+  eucl:[-10.5081,-39.0168,"Euclides da Cunha"], vdc:[-14.8650,-40.8372,"Vitória da Conquista"],
+  gv:[-18.8507,-41.9488,"Governador Valadares"],
+  maquine:[-19.1251,-44.3522,"Gruta de Maquiné"], museu:[-16.1575,-42.2882,"Museu da Cachaça"],
+  caldas:[-11.0301,-38.7913,"Caldas do Jorro"], montesanto:[-10.4388,-39.3327,"Monte Santo"],
+  ico:[-6.4050,-38.8632,"Icó"], aracati:[-4.5627,-37.7690,"Aracati"],
+  pontal:[-4.4017,-37.7831,"Pontal de Maceió"], canoa:[-4.5243,-37.7014,"Canoa Quebrada"],
+  parajuru:[-4.3857,-37.8582,"Parajuru"], pgrossa:[-4.6288,-37.5059,"Ponta Grossa"]
+};
+
+const DAYS = [
+  {id:"d1", date:"2026-12-19", dow:"Sábado", phase:"ida", from:"sp", to:"diam", km:850, h:"10h00", roads:["BR-381","BR-040","BR-135","BR-367"],
+   plan:[["5h00","Saída de São Paulo pela Fernão Dias"],["~12h","Almoço na estrada (região de Sete Lagoas/Curvelo)"],["~17h","Chegada a Diamantina; jantar no centro histórico"]],
+   opts:["maquine"],
+   hotels:[["Relíquias do Tempo","nota 9,2 · a partir de R$ 523 com café · 160 m da Catedral","https://www.essemundoenosso.com.br/?p=70068"],
+           ["Pousada Caminho dos Escravos","nota 8,6 · a partir de R$ 484 com café","https://www.essemundoenosso.com.br/?p=70068"]]},
+  {id:"d2", date:"2026-12-20", dow:"Domingo", phase:"ida", from:"diam", to:"sal", km:402, h:"5h00", roads:["BR-367","BR-251"],
+   plan:[["Manhã","Centro histórico: Catedral, Casa da Chica da Silva, Casa de Juscelino, Mercado Velho"],["~13h","Saída depois do almoço"],["~18h","Chegada a Salinas"]],
+   opts:["museu"],
+   hotels:[["Master Hotel","nota 9,0 · piscina · não aceita dinheiro","https://www.expedia.com/Salinas-Hotels-Master-Hotel.h42082330.Hotel-Information"],
+           ["Gran Norte Hotel","nota 8,8 · ~US$ 46 (data de referência 30/11)","https://hotels.com/ho858835168/gran-norte-hotel-salinas-brazil"]]},
+  {id:"d3", date:"2026-12-21", dow:"Segunda", phase:"ida", from:"sal", to:"feira", km:655, h:"9h20", roads:["BR-251","BR-116"],
+   plan:[["6h00","Saída de Salinas"],["~11h","Passagem por Vitória da Conquista (almoço)"],["~17h30","Chegada a Feira de Santana"]],
+   opts:[],
+   hotels:[["NH Feira de Santana","estacionamento coberto · piscina","https://www.nh-hotels.com/pt/hotel/nh-feira-de-santana"],
+           ["ibis Feira de Santana","nota e preço não verificados","https://all.accor.com/hotel/7825/index.pt-br.shtml"]]},
+  {id:"d4", date:"2026-12-22", dow:"Terça", phase:"ida", from:"feira", via:["canudos"], to:"salg", km:494, h:"6h45", roads:["BR-116","BR-235"],
+   plan:[["6h00","Saída de Feira de Santana"],["10h15","Chegada a Canudos (272 km)"],["10h15–12h30","Parque Estadual e Memorial Antônio Conselheiro"],["12h30–13h30","Almoço em Canudos"],["13h30","Saída para Salgueiro (222 km)"],["16h30","Chegada a Salgueiro"]],
+   alert:"Horários do parque e do memorial não publicados. Memorial: (75) 3494-2000.",
+   opts:["caldas","montesanto"],
+   hotels:[["Salgueiro Plaza Hotel","nota 8,8 · a partir de ~US$ 82 · barulho da BR-116","https://au.hotels.com/ho1189733344/salgueiro-plaza-hotel-salgueiro-brazil"],
+           ["Hotel Imperador","nota 8,3 · a partir de ~US$ 62 · ao lado da BR-116","https://www.travelmyth.co.uk/Salgueiro/Hotels"]]},
+  {id:"d5", date:"2026-12-23", dow:"Quarta", phase:"ida", from:"salg", to:"pousada", km:511, h:"6h35", roads:["BR-116","BR-304","CE-040"],
+   plan:[["7h00","Saída de Salgueiro"],["~11h","Passagem por Icó"],["~14h","Chegada a Fortim; mercado e check-in (14h–22h)"]],
+   opts:["ico","aracati"],
+   hotels:[["Barra Beach House","check-in 14h–22h · sem café da manhã","https://hotels.easyjet.com/hotel/br/barra-beach-house-fortim.en-gb.html?aid=356980"]]},
+  {id:"v1", date:"2027-01-03", dow:"Domingo", phase:"volta", from:"pousada", to:"eucl", km:791, h:"9h55", roads:["CE-040","BR-116"],
+   plan:[["até 12h","Check-out"],["—","Volta direta, sem paradas turísticas"]], opts:[],
+   hotels:[["Hotel Bastos","nota 8,2 · ~US$ 44 · garagem coberta com poucas vagas","https://www.hoteles.com/en/ho4174521664/hotel-bastos/"]],
+   alert:"Única opção boa em Euclides da Cunha. Sem vaga: durmam em Salgueiro (ver Opções)."},
+  {id:"v2", date:"2027-01-04", dow:"Segunda", phase:"volta", from:"eucl", to:"vdc", km:608, h:"8h55", roads:["BR-116"], plan:[], opts:[],
+   hotels:[["ibis Styles Vitória da Conquista","nota 8,8 · café à parte","https://za.hotels.com/ho741123072/ibis-styles-vitoria-da-conquista-vitoria-da-conquista-brazil"]]},
+  {id:"v3", date:"2027-01-05", dow:"Terça", phase:"volta", from:"vdc", to:"gv", km:524, h:"7h25", roads:["BR-116"], plan:[], opts:[],
+   hotels:[["Mirante Hotel","nota 8,6 · ~US$ 54 · na Av. Rio Bahia","https://www.hoteles.com/ho1130263712/mirante-hotel-governador-valadares-brasil"],
+           ["Otto Hotel","nota 8,6 · ~US$ 50 · garagem pequena","https://www.hotwire.com/Governador-Valadares-Hotels-Otto-Hotel.h112056868.Hotel-Information"]]},
+  {id:"v4", date:"2027-01-06", dow:"Quarta", phase:"volta", from:"gv", to:"sp", km:898, h:"11h50", roads:["BR-381","Fernão Dias"], plan:[["Cedo","Saída de Governador Valadares"],["Noite","Chegada a São Paulo"]], opts:[], hotels:[]}
+];
+
+const OPTS = {
+  maquine:{day:"d1", name:"Gruta de Maquiné", where:"Cordisburgo (MG)", what:"Caverna com 7 salões iluminados e cerca de 650 m de passarelas.", cost:"Desvio de ~10 km · +1h a 1h30 de visita", addMin:90, addKm:10, tel:"(31) 99564-6656", src:"https://en.wikipedia.org/wiki/Gruta_de_Maquin%C3%A9", warn:"Horário e preço não confirmados."},
+  museu:{day:"d2", name:"Museu da Cachaça", where:"Salinas (MG)", what:"Nove salas, mais de 2.200 garrafas, alambique de 1950 e degustação.", cost:"Sem desvio", addMin:60, addKm:0, tel:"(38) 3841-4800", src:"https://www.secult.mg.gov.br/noticias-artigos/139-2013/5245-museu-da-cachaca-em-salinas-conta-o-passado-e-o-presente-da-aguardente", warn:"Pelo horário de 2018, domingo só abre das 7h às 13h. Provavelmente fechado quando chegarem."},
+  caldas:{day:"d4", name:"Caldas do Jorro", where:"Tucano (BA)", what:"Vila de águas termais na rota para Canudos.", cost:"+3 km · +12 min · ~1h de parada", addMin:72, addKm:3, src:"https://www.buser.com.br/destinos/pontos-turisticos/ba/tucano/aguas-termais-de-caldas-do-jorro-480", warn:"Sem horário ou preço confirmados."},
+  montesanto:{day:"d4", name:"Monte Santo", where:"Bahia", what:"Via Sacra com 25 capelas em quase 2 km de subida. Base das tropas na Guerra de Canudos.", cost:"+76 km · +1h15 · ~2h para subir e descer", addMin:195, addKm:76, src:"https://catracalivre.com.br/noticias/a-cidade-do-sertao-brasileiro-que-possui-uma-escadaria-religiosa-com-quase-2-quilometros-de-extensao-abriga-25-capelas-e-ficou-conhecida-pelo-meteorito-de-aproximadamente-6-toneladas-encontrado-em-se/"},
+  ico:{day:"d5", name:"Centro histórico de Icó", where:"Ceará, na BR-116", what:"Primeiro sítio histórico tombado do Ceará: Teatro da Ribeira dos Icós (1860), Casa de Câmara e Cadeia.", cost:"Na rota · ~1h de visita", addMin:60, addKm:5, src:"https://diariodonordeste.verdesmares.com.br/ceara/com-predios-e-tradicoes-centenarias-como-esta-o-primeiro-sitio-historico-tombado-no-ceara-1.3274912"},
+  aracati:{day:"d5", name:"Centro de Aracati", where:"17 km antes de Fortim", what:"Casario tombado e Museu Jaguaribano, na Rua Grande.", cost:"Na rota · ~1h de visita", addMin:60, addKm:4, src:"https://diariodonordeste.verdesmares.com.br/regiao/memoria-do-museu-restituida-1.603125"}
+};
+
+const FORTIM_PLAN = [
+  ["2026-12-23","Chegada, compras e check-in","Descanso"],
+  ["2026-12-24","Reconhecer o Canto da Barra; kite","Ceia de Natal"],
+  ["2026-12-25","Kite local ou piscina","Jantar no Pontal"],
+  ["2026-12-26","Passeio de barco no Jaguaribe","Kite se houver vento"],
+  ["2026-12-27","Kite trip a Parajuru","Almoço local"],
+  ["2026-12-28","Kite no Pontal ou em Canoé","Mirante e pôr do sol"],
+  ["2026-12-29","Canoé e Farol na maré baixa","Kite / almoço especial"],
+  ["2026-12-30","Canoa Quebrada: falésias e dunas","Buggy e jantar"],
+  ["2026-12-31","Kite leve ou descanso","Réveillon"],
+  ["2027-01-01","Praia, piscina, kite opcional","Noite tranquila"],
+  ["2027-01-02","Último velejo","Secar e organizar o equipamento"]
+];
+
+const PLACES = [
+  {k:"pontal", name:"Pontal de Maceió e Mirante do Pôr do Sol", what:"Mirante, falésias, grutas e piscinas naturais na maré baixa. Restaurantes: Canto Verde (ter–dom, 8h30–17h), Pausa Beach Bar, Vila Caiçara, Vila Selvagem.", dist:"~4 km", src:"https://www.opovo.com.br/vidaearte/guia-vidaearte/2024/10/16/onde-passar-o-dia-em-fortim-no-ceara-thiara-montefusco-indica-roteiro.html"},
+  {k:"parajuru", name:"Parajuru", what:"Spot de kite com água flat, dependendo da maré.", dist:"~10 km", src:""},
+  {k:"aracati", name:"Centro histórico de Aracati", what:"Casario tombado e Museu Jaguaribano.", dist:"17 km · 20 min", src:"https://diariodonordeste.verdesmares.com.br/regiao/memoria-do-museu-restituida-1.603125"},
+  {k:"canoa", name:"Canoa Quebrada", what:"Falésias, dunas, buggy e a rua Broadway.", dist:"~30 km", src:"https://www.viciadaemviajar.com/o-que-fazer-em-fortim/"},
+  {k:"pgrossa", name:"Ponta Grossa (Icapuí)", what:"Falésias coloridas, piscinas naturais, mergulho guiado e barco para ver peixe-boi. Bom para dia sem vento. Aquasis (Banco dos Cajuais): qui–dom, 9h–12h e 14h–17h, com agendamento.", dist:"72 km · 1h", src:"https://www.opovo.com.br/vidaearte/turismo/2025/06/23/icapui-ceara-veja-4-locais-imperdiveis-indicados-por-moradores.html"}
+];
+
+// ---------- Utilidades ----------
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = {
+  get(k,d){ try{ const v = localStorage.getItem("fortim:"+k); return v==null?d:JSON.parse(v);}catch(e){return d;} },
+  set(k,v){ try{ localStorage.setItem("fortim:"+k, JSON.stringify(v)); }catch(e){} }
+};
+let chosen = store.get("opts", {});
+let done = store.get("done", {});
+
+function todayISO(){
+  try{
+    const p = new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+    return p;
+  }catch(e){ return new Date().toISOString().slice(0,10); }
+}
+function fmtDate(iso){ const [y,m,d]=iso.split("-"); return d+"/"+m; }
+function daysBetween(a,b){ return Math.round((Date.parse(b)-Date.parse(a))/86400000); }
+function ll(k){ return P[k][0]+","+P[k][1]; }
+function gmaps(day){
+  const stops = (day.via||[]).slice();
+  day.opts.forEach(o=>{ if(chosen[o]) stops.push(o); });
+  // ordena paradas pela posição natural na rota
+  const order = {maquine:1, museu:1, caldas:1, montesanto:2, canudos:3, ico:1, aracati:2};
+  stops.sort((a,b)=>(order[a]||5)-(order[b]||5));
+  let u = "https://www.google.com/maps/dir/?api=1&travelmode=driving&destination="+ll(day.to);
+  if(stops.length) u += "&waypoints="+stops.map(ll).join("%7C");
+  return u;
+}
+function gmapsTo(k){ return "https://www.google.com/maps/dir/?api=1&travelmode=driving&destination="+ll(k); }
+function waze(k){ return "https://waze.com/ul?ll="+ll(k)+"&navigate=yes"; }
+function extra(day){
+  let km=0, min=0; day.opts.forEach(o=>{ if(chosen[o]){ km+=OPTS[o].addKm; min+=OPTS[o].addMin; }});
+  return {km,min};
+}
+function hm(min){ const h=Math.floor(min/60), m=min%60; return h+"h"+String(m).padStart(2,"0"); }
+function hav(a,b){ const R=6371, r=x=>x*Math.PI/180; const dLa=r(b[0]-a[0]), dLo=r(b[1]-a[1]);
+  const x=Math.sin(dLa/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dLo/2)**2; return 2*R*Math.asin(Math.sqrt(x)); }
+
+// ---------- Componentes ----------
+function signCard(day, isToday){
+  const ex = extra(day);
+  const via = (day.via||[]).map(v=>P[v][2]).join(" → ");
+  return `<div class="sign">
+    ${isToday?'<span class="today-tag">Hoje</span>':''}
+    <div class="label" style="color:inherit;opacity:.85">${esc(day.dow)} · ${fmtDate(day.date)} · ${day.phase==="ida"?"Ida":"Volta"}</div>
+    <div class="route">${esc(P[day.from][2])}${via?" → "+esc(via):""} → ${esc(P[day.to][2])}</div>
+    <div>${day.roads.map(r=>`<span class="br">${esc(r)}</span>`).join("")}</div>
+    <div class="meta"><span class="num">${day.km+ex.km} km</span><span class="num">${esc(day.h)} de direção</span></div>
+    ${ex.min?`<div style="font-size:13px">Inclui paradas escolhidas: +${ex.km} km e cerca de +${hm(ex.min)} no dia (direção e visitas)</div>`:""}
+  </div>`;
+}
+function navButtons(day){
+  return `<div class="btns">
+    <a class="btn primary" href="${gmaps(day)}" target="_blank" rel="noopener">Navegar no Google Maps</a>
+    <a class="btn" href="${waze(day.to)}" target="_blank" rel="noopener">Waze</a>
+    <button type="button" data-done="${day.id}">${done[day.id]?"✓ Chegamos":"Marcar chegada"}</button>
+  </div>
+  <div class="note">O Google Maps já leva as paradas que vocês marcarem em Opções. O Waze vai direto ao destino do dia.</div>`;
+}
+function dayDetail(day, isToday){
+  const optHtml = day.opts.length ? `<div class="card"><div class="label">Paradas opcionais deste dia</div>${day.opts.map(optRow).join("")}</div>` : "";
+  return `<div class="stack">
+    ${signCard(day,isToday)}
+    ${navButtons(day)}
+    ${gpsBlock(day)}
+    ${day.plan.length?`<div class="card"><div class="label">Plano do dia</div><ul class="clean sched">${day.plan.map(p=>`<li><span class="t">${esc(p[0])}</span><span>${esc(p[1])}</span></li>`).join("")}</ul>${day.alert?`<div class="warn">${esc(day.alert)}</div>`:""}</div>`:(day.alert?`<div class="card"><div class="warn">${esc(day.alert)}</div></div>`:"")}
+    ${optHtml}
+    ${day.hotels.length?`<div class="card"><div class="label">${day.to==="pousada"?"Hospedagem":"Onde dormir"}</div><ul class="clean">${day.hotels.map(h=>`<li><a href="${h[2]}" target="_blank" rel="noopener"><strong>${esc(h[0])}</strong></a><div class="note">${esc(h[1])}</div></li>`).join("")}</ul><div class="note">Preços vistos em 29/11/2026, de outras datas. Confirmem na reserva.</div></div>`:""}
+  </div>`;
+}
+function optRow(k){
+  const o = OPTS[k];
+  return `<label class="opt" for="opt-${k}">
+    <input type="checkbox" id="opt-${k}" data-opt="${k}" ${chosen[k]?"checked":""}>
+    <span><strong>${esc(o.name)}</strong> <span class="note">· ${esc(o.where)}</span><br>
+    <span>${esc(o.what)}</span><br>
+    <span class="cost">${esc(o.cost)}</span>
+    ${o.warn?`<br><span class="warn">${esc(o.warn)}</span>`:""}
+    ${o.tel?`<br><span class="note">Tel. ${esc(o.tel)}</span>`:""}
+    <br><a href="${o.src}" target="_blank" rel="noopener" class="note">Fonte</a></span>
+  </label>`;
+}
+function gpsBlock(day){
+  return `<div class="card gps" data-gps="${day.id}">
+    <div class="row"><span class="label">Onde estamos</span><button type="button" data-locate="${day.id}">Atualizar posição</button></div>
+    <div class="note" id="gps-${day.id}">Toque em "Atualizar posição" para ver quanto falta até ${esc(P[day.to][2])}.</div>
+  </div>`;
+}
+
+// ---------- Telas ----------
+function viewHoje(){
+  const t = todayISO();
+  const day = DAYS.find(d=>d.date===t);
+  if(day) return `<h2>${esc(day.dow)}, ${fmtDate(day.date)}</h2>${dayDetail(day,true)}`;
+  if(t < DAYS[0].date){
+    const n = daysBetween(t, DAYS[0].date);
+    return `<h2>Faltam ${n} dia${n===1?"":"s"} para a estrada</h2>
+      <div class="stack">
+      <div class="card"><div class="label">Resumo</div>
+        <dl class="kv"><dt>Ida</dt><dd class="num">5 dias · 2.911 km · ~37h35</dd><dt>Fortim</dt><dd>23/12 a 03/01 · Barra Beach House</dd><dt>Volta</dt><dd class="num">4 dias · 2.821 km · ~38h05</dd></dl>
+      </div>
+      <div class="label">Primeiro dia</div>
+      ${dayDetail(DAYS[0],false)}
+      </div>`;
+  }
+  if(t > "2026-12-23" && t < "2027-01-03") return viewFortimDay(t);
+  if(t > DAYS[DAYS.length-1].date) return `<h2>Viagem concluída</h2><div class="card">Bem-vindos de volta a São Paulo.</div>`;
+  return viewIda();
+}
+function viewFortimDay(t){
+  const p = FORTIM_PLAN.find(x=>x[0]===t);
+  return `<h2>Fortim · ${fmtDate(t)}</h2>
+  <div class="stack">
+    <div class="card"><span class="today-tag">Hoje</span>
+      <div class="label">Programação sugerida</div>
+      <h3>${esc(p?p[1]:"Dia livre")}</h3>
+      <div class="note">Alternativa / noite: ${esc(p?p[2]:"—")}</div>
+      <div class="note">Regra do dia: vento bom, kite. Vento fraco, passeio. Maré baixa, Canoé e Farol.</div>
+    </div>
+    ${placesCard()}
+  </div>`;
+}
+function dayList(phase){
+  const t = todayISO();
+  return `<div class="stack day-list">${DAYS.filter(d=>d.phase===phase).map(d=>{
+    const st = done[d.id]?'<span class="pill done">Concluído</span>':(d.date===t?'<span class="pill now">Hoje</span>':"");
+    const ex = extra(d);
+    const stops = d.opts.map(k=>OPTS[k].name.split(" · ")[0]);
+    return `<a class="card daycard" href="#dia-${d.id}">
+      <div class="row"><span class="label">${esc(d.dow)} · ${fmtDate(d.date)}</span>${st}</div>
+      <div class="dc-route">${esc(P[d.from][2])} → ${esc(P[d.to][2])}</div>
+      <div class="dc-meta num"><span>${d.km+ex.km} km</span><span>${esc(d.h)}</span>${ex.km?`<span>+ paradas</span>`:""}</div>
+      ${d.plan.length?`<ul class="clean sched small">${d.plan.map(p=>`<li><span class="t">${esc(p[0])}</span><span>${esc(p[1])}</span></li>`).join("")}</ul>`:""}
+      ${stops.length?`<div class="note"><strong>Paradas opcionais:</strong> ${esc(stops.join(", "))}</div>`:""}
+      ${d.hotels.length?`<div class="note"><strong>${d.to==="pousada"?"Hospedagem":"Dormir"}:</strong> ${esc(d.hotels.map(h=>h[0]).join(" ou "))}</div>`:""}
+      <span class="dc-go">Abrir o dia, navegar e marcar chegada →</span>
+    </a>`;}).join("")}</div>`;
+}
+function viewDay(id){
+  const d = DAYS.find(x=>x.id===id); if(!d) return viewHoje();
+  const back = d.phase==="ida"?["#ida","Ida"]:["#volta","Volta"];
+  const i = DAYS.indexOf(d), prev = DAYS[i-1], next = DAYS[i+1];
+  return `<a class="back" href="${back[0]}">← ${back[1]}</a>
+  <h2>${esc(d.dow)}, ${fmtDate(d.date)}</h2>
+  ${dayDetail(d, d.date===todayISO())}
+  <div class="btns" style="margin-top:14px;justify-content:space-between">
+    ${prev&&prev.phase===d.phase?`<a class="btn" href="#dia-${prev.id}">← ${fmtDate(prev.date)}</a>`:"<span></span>"}
+    ${next&&next.phase===d.phase?`<a class="btn" href="#dia-${next.id}">${fmtDate(next.date)} →</a>`:""}
+  </div>`;
+}
+function viewIda(){
+  return `<h2>Ida · 19 a 23/12</h2>
+  <p class="note">2.911 km e cerca de 37h35 de direção pura, sem paradas. Distâncias e tempos do TomTom, de centro a centro das cidades.</p>
+  ${dayList("ida")}`;
+}
+function viewVolta(){
+  return `<h2>Volta · 03 a 06/01</h2>
+  <p class="note">Volta direta, com 3 pernoites. 2.821 km e cerca de 38h05 de direção.</p>
+  ${dayList("volta")}
+  <div class="card" style="margin-top:12px"><div class="label">Plano B</div>
+    <p style="margin:0">Se não houver vaga em Euclides da Cunha: Salgueiro, Feira de Santana e Governador Valadares. Total parecido (2.824 km), mas com um dia de 13h15 de Feira a Valadares.</p>
+    <div class="tablewrap"><table><thead><tr><th>Dia</th><th>Trecho</th><th>km</th><th>Direção</th></tr></thead><tbody>
+      <tr><td>03/01</td><td>Fortim → Salgueiro</td><td class="num">507</td><td class="num">6h20</td></tr>
+      <tr><td>04/01</td><td>Salgueiro → Feira</td><td class="num">494</td><td class="num">6h50</td></tr>
+      <tr><td>05/01</td><td>Feira → Gov. Valadares</td><td class="num">925</td><td class="num">13h15</td></tr>
+      <tr><td>06/01</td><td>Gov. Valadares → SP</td><td class="num">898</td><td class="num">11h50</td></tr>
+    </tbody></table></div>
+  </div>`;
+}
+function placesCard(){
+  return `<div class="card"><div class="label">Perto da pousada</div>
+    <ul class="clean">${PLACES.map(p=>`<li style="display:flex;flex-direction:column;gap:4px">
+      <div class="row"><strong>${esc(p.name)}</strong><span class="note num">${esc(p.dist)}</span></div>
+      <span class="note">${esc(p.what)}</span>
+      <div class="btns"><a class="btn sea" href="${gmapsTo(p.k)}" target="_blank" rel="noopener">Ir</a>${p.src?`<a class="btn" href="${p.src}" target="_blank" rel="noopener">Fonte</a>`:""}</div>
+    </li>`).join("")}</ul></div>`;
+}
+function viewFortim(){
+  const t = todayISO();
+  return `<h2>Fortim · 23/12 a 03/01</h2>
+  <div class="stack">
+    <div class="card"><div class="label">Barra Beach House</div>
+      <dl class="kv">
+        <dt>Local</dt><dd>~300 m da praia do Canto da Barra, foz do Jaguaribe</dd>
+        <dt>Chalés</dt><dd>6 chalés de 25 a 136 m², com ar-condicionado; os de 2 e 3 quartos têm cozinha</dd>
+        <dt>Estrutura</dt><dd>Piscina, churrasqueira, cozinha externa, Wi-Fi, estacionamento vigiado, máquina de lavar, guarda-volumes</dd>
+        <dt>Café</dt><dd><strong>Não tem café da manhã</strong></dd>
+        <dt>Horários</dt><dd>Check-in 14h–22h · check-out até 12h · silêncio 22h–8h</dd>
+        <dt>Nota</dt><dd>9,3 (cerca de 166 avaliações)</dd>
+      </dl>
+      <div class="note">Perguntar à pousada: onde lavar e secar o kite e se o guarda-volumes comporta pranchas.</div>
+      <div class="btns"><a class="btn primary" href="${gmapsTo("pousada")}" target="_blank" rel="noopener">Ir para a pousada</a><a class="btn" href="https://hotels.easyjet.com/hotel/br/barra-beach-house-fortim.en-gb.html?aid=356980" target="_blank" rel="noopener">Página da pousada</a></div>
+    </div>
+    <div class="card"><div class="label">Vento e clima</div>
+      <p style="margin:0">Vocês pegam o fim da temporada de vento, que é forte de agosto a novembro. Devem ter dias bons, mas com vento mais fraco e menos constante que em outubro. Levem o kite maior.</p>
+      <dl class="kv"><dt>Temperatura</dt><dd>26 a 30 °C</dd><dt>Chuva</dt><dd>Dezembro 27–34 mm · janeiro 74–91 mm</dd><dt>Spot</dt><dd>Água flat ou chop, 1–2 m, nível intermediário (Windy)</dd></dl>
+      <div class="note">Não existe estatística mensal confiável de vento para Fortim em dezembro e janeiro. Fontes: Funceme via Diário do Nordeste, Windy, Climatempo.</div>
+      <div class="btns"><a class="btn" href="https://windy.app/pt/forecast2/spot/81937/Fortim" target="_blank" rel="noopener">Previsão de vento (Windy)</a></div>
+    </div>
+    <div class="card"><div class="label">Programação sugerida</div>
+      <div class="tablewrap"><table><thead><tr><th>Data</th><th>Principal</th><th>Alternativa / noite</th></tr></thead><tbody>
+      ${FORTIM_PLAN.map(r=>`<tr${r[0]===t?' style="background:color-mix(in srgb,var(--sun) 25%,transparent)"':''}><td class="num">${fmtDate(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")}
+      </tbody></table></div>
+      <div class="note">Vento bom: kite. Vento fraco: Canoa Quebrada, barco no rio ou Ponta Grossa. Maré baixa: Canoé e Farol.</div>
+    </div>
+    ${placesCard()}
+  </div>`;
+}
+function viewOpcoes(){
+  const byDay = DAYS.filter(d=>d.opts.length);
+  return `<h2>Paradas opcionais</h2>
+  <p class="note">Marque o que vocês querem fazer. O app recalcula o dia e coloca a parada no Google Maps. Desvios medidos no TomTom.</p>
+  <div class="stack">${byDay.map(d=>`<div class="card"><div class="label">${esc(d.dow)} · ${fmtDate(d.date)} · ${esc(P[d.from][2])} → ${esc(P[d.to][2])}</div>${d.opts.map(optRow).join("")}</div>`).join("")}
+  <div class="card"><div class="label">Ficaram de fora</div><p class="note" style="margin:0">Serro (+177 km a partir de Diamantina). Vitória da Conquista não tem atração forte à beira da estrada.</p></div>
+  </div>`;
+}
+
+// ---------- GPS ----------
+function locate(dayId){
+  const day = DAYS.find(d=>d.id===dayId); const out = document.getElementById("gps-"+dayId);
+  if(!out) return;
+  if(!("geolocation" in navigator)){ out.textContent = "Este navegador não informa a localização. Use o botão do Google Maps para acompanhar o trajeto."; return; }
+  out.textContent = "Buscando posição…";
+  navigator.geolocation.getCurrentPosition(pos=>{
+    const me=[pos.coords.latitude,pos.coords.longitude];
+    const a=P[day.from], b=P[day.to];
+    const total=hav(a,b), left=hav(me,b);
+    const pct=Math.max(0,Math.min(100,Math.round((1-left/total)*100)));
+    const roadLeft=Math.round(left*day.km/Math.max(total,1));
+    out.innerHTML = `<div class="progress" aria-hidden="true"><i style="width:${pct}%"></i></div>
+      <div class="row"><span>Faltam cerca de <strong class="num">${roadLeft} km</strong> até ${esc(b[2])}</span><span class="num note">${pct}%</span></div>
+      <div class="note">Estimativa pela distância em linha reta, ajustada ao trecho. Atualizado às ${new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}.</div>`;
+  }, err=>{
+    out.textContent = "A localização não está liberada nesta página. Use o botão do Google Maps ou do Waze, que usam o GPS do celular, e marque a chegada aqui.";
+  }, {enableHighAccuracy:false, timeout:10000, maximumAge:120000});
+}
+
+// ---------- Roteamento ----------
+const VIEWS = {hoje:viewHoje, ida:viewIda, fortim:viewFortim, volta:viewVolta, opcoes:viewOpcoes};
+function render(){
+  const tab = (location.hash||"#hoje").slice(1);
+  let key = VIEWS[tab]?tab:"hoje";
+  if(tab.startsWith("dia-")){ const d=DAYS.find(x=>x.id===tab.slice(4)); key = d?d.phase:"hoje"; $("#view").innerHTML = viewDay(tab.slice(4)); }
+  else $("#view").innerHTML = VIEWS[key]();
+  document.querySelector("header.hero").classList.toggle("compact", key!=="hoje" || tab.startsWith("dia-"));
+  document.querySelectorAll("nav.tabs a").forEach(a=>{ if(a.dataset.tab===key) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+}
+document.addEventListener("change", e=>{
+  const k = e.target.dataset && e.target.dataset.opt;
+  if(k){ chosen[k]=e.target.checked; store.set("opts",chosen); render(); }
+});
+document.addEventListener("click", e=>{
+  const d = e.target.closest("[data-done]");
+  if(d){ const id=d.dataset.done; done[id]=!done[id]; store.set("done",done); render(); return; }
+  const l = e.target.closest("[data-locate]");
+  if(l){ locate(l.dataset.locate); }
+});
+window.addEventListener("hashchange", ()=>{ render(); window.scrollTo(0,0); });
+function tick(){ try{ $("#clock").textContent = new Date().toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo",weekday:"short",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}); }catch(e){} }
+tick(); setInterval(tick, 30000);
+render();
+</script>
+
+</body>
+</html>
