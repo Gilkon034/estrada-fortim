@@ -106,6 +106,8 @@ nav.tabs a[aria-current="page"]{color:var(--sea);background:color-mix(in srgb,va
 .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
 .kv dt{color:var(--muted)}
 .kv dd{margin:0}
+ul.hotels li{padding:8px 0;border-top:1px solid var(--line)}
+ul.hotels li:first-child{border-top:0;padding-top:0}
 .hero.compact .eyebrow,.hero.compact .chips,.hero.compact #clock{display:none}
 .hero.compact .wrap{padding-bottom:40px}
 .hero.compact h1{font-size:28px}
@@ -167,37 +169,32 @@ const DAYS = [
   {id:"d1", date:"2026-12-19", dow:"Sábado", phase:"ida", from:"sp", to:"diam", km:850, h:"10h00", roads:["BR-381","BR-040","BR-135","BR-367"],
    plan:[["5h00","Saída de São Paulo pela Fernão Dias"],["~12h","Almoço na estrada (região de Sete Lagoas/Curvelo)"],["~17h","Chegada a Diamantina; jantar no centro histórico"]],
    opts:["maquine"],
-   hotels:[["Relíquias do Tempo","nota 9,2 · a partir de R$ 523 com café · 160 m da Catedral","https://www.essemundoenosso.com.br/?p=70068"],
-           ["Pousada Caminho dos Escravos","nota 8,6 · a partir de R$ 484 com café","https://www.essemundoenosso.com.br/?p=70068"]]},
+   hotels:[["Relíquias do Tempo", "nota 9,2 · R$ 523 o casal, com café · estacionamento grátis, piscina coberta · 160 m da Catedral", "https://www.essemundoenosso.com.br/?p=70068"], ["Pouso da Chica", "nota 9,4 (Booking) · R$ 500 o casal · 270 m da Catedral · estacionamento longe, segundo hóspede", "https://guia.melhoresdestinos.com.br/onde-ficar-em-diamantina-pousadas.html"], ["Pousada Capim Limão", "nota 9,3 · R$ 420 a 450 o casal, com café · piscina · 500 m do centro", "https://www.queroviajarmais.com/onde-ficar-em-diamantina-mg/"], ["Casa Antunes", "nota 9,5 · R$ 220 o casal com banheiro compartilhado (suítes custam mais) · 300 m da Catedral", "https://www.essemundoenosso.com.br/?p=70068"], ["Pousada Caminho dos Escravos", "nota 8,6 · R$ 484 o casal, com café", "https://www.essemundoenosso.com.br/?p=70068"]]},
   {id:"d2", date:"2026-12-20", dow:"Domingo", phase:"ida", from:"diam", to:"sal", km:402, h:"5h00", roads:["BR-367","BR-251"],
    plan:[["Manhã","Centro histórico: Catedral, Casa da Chica da Silva, Casa de Juscelino, Mercado Velho"],["~13h","Saída depois do almoço"],["~18h","Chegada a Salinas"]],
    opts:["museu"],
-   hotels:[["Master Hotel","nota 9,0 · piscina · não aceita dinheiro","https://www.expedia.com/Salinas-Hotels-Master-Hotel.h42082330.Hotel-Information"],
-           ["Gran Norte Hotel","nota 8,8 · ~US$ 46 (data de referência 30/11)","https://hotels.com/ho858835168/gran-norte-hotel-salinas-brazil"]]},
+   hotels:[["Master Hotel", "nota 9,0 · café, piscina, estacionamento grátis · não aceita dinheiro", "https://www.expedia.com/Salinas-Hotels-Master-Hotel.h42082330.Hotel-Information"], ["Gran Norte Hotel", "nota 8,8 · café e estacionamento grátis · ~US$ 46", "https://www.hoteis.com/ho858835168/gran-norte-hotel-salinas-brasil/"], ["Hotel Royal", "nota 8,4 · café e estacionamento grátis · restaurante", "https://www.hoteis.com/ho858835168/gran-norte-hotel-salinas-brasil/"], ["Minas Brasil Hotel", "nota 8,2 · café e estacionamento grátis · aceita pet até 10 kg", "https://www.expedia.ie/Salinas-Hotels-Minas-Brasil-Hotel.h44265724.Hotel-Information"]]},
   {id:"d3", date:"2026-12-21", dow:"Segunda", phase:"ida", from:"sal", to:"feira", km:655, h:"9h20", roads:["BR-251","BR-116"],
    plan:[["6h00","Saída de Salinas"],["~11h","Passagem por Vitória da Conquista (almoço)"],["~17h30","Chegada a Feira de Santana"]],
    opts:[],
-   hotels:[["NH Feira de Santana","estacionamento coberto · piscina","https://www.nh-hotels.com/pt/hotel/nh-feira-de-santana"],
-           ["ibis Feira de Santana","nota e preço não verificados","https://all.accor.com/hotel/7825/index.pt-br.shtml"]]},
+   hotels:[["Atmosfera Hotel", "nota 9,0 · R$ 275 a 310 · piscina no terraço, sauna, estacionamento grátis", "https://www.dicasdeviagem.com/hoteis-em-feira-de-santana/"], ["Único Apart Hotel", "nota 8,8 a 9,0 · R$ 247 · piscina, estacionamento grátis, cozinha compacta", "https://www.dicasdeviagem.com/hoteis-em-feira-de-santana/"], ["Portal da Princesa Hotel", "nota 9,0 · R$ 170 a 199 · café, estacionamento grátis · perto da rodoviária", "https://www.dicasdeviagem.com/hoteis-em-feira-de-santana/"], ["NH Feira de Santana", "estacionamento coberto · piscina · nota e preço não verificados", "https://www.nh-hotels.com/pt/hotel/nh-feira-de-santana"]]},
   {id:"d4", date:"2026-12-22", dow:"Terça", phase:"ida", from:"feira", via:["canudos"], to:"salg", km:494, h:"6h45", roads:["BR-116","BR-235"],
    plan:[["6h00","Saída de Feira de Santana"],["10h15","Chegada a Canudos (272 km)"],["10h15–12h30","Parque Estadual e Memorial Antônio Conselheiro"],["12h30–13h30","Almoço em Canudos"],["13h30","Saída para Salgueiro (222 km)"],["16h30","Chegada a Salgueiro"]],
    alert:"Horários do parque e do memorial não publicados. Memorial: (75) 3494-2000.",
    opts:["caldas","montesanto"],
-   hotels:[["Salgueiro Plaza Hotel","nota 8,8 · a partir de ~US$ 82 · barulho da BR-116","https://au.hotels.com/ho1189733344/salgueiro-plaza-hotel-salgueiro-brazil"],
-           ["Hotel Imperador","nota 8,3 · a partir de ~US$ 62 · ao lado da BR-116","https://www.travelmyth.co.uk/Salgueiro/Hotels"]]},
+   hotels:[["Salgueiro Plaza Hotel", "nota 8,8 · café e estacionamento grátis, piscina infantil · ~US$ 82 · barulho da BR-116", "https://www.expedia.com/Salgueiro.dx3000408937"], ["Hotel Imperador", "nota 8,3 · ~US$ 62 · ao lado da BR-116", "https://www.travelmyth.co.uk/Salgueiro/Hotels"]]},
   {id:"d5", date:"2026-12-23", dow:"Quarta", phase:"ida", from:"salg", to:"pousada", km:511, h:"6h35", roads:["BR-116","BR-304","CE-040"],
    plan:[["7h00","Saída de Salgueiro"],["~11h","Passagem por Icó"],["~14h","Chegada a Fortim; mercado e check-in (14h–22h)"]],
    opts:["ico","aracati"],
    hotels:[["Barra Beach House","check-in 14h–22h · sem café da manhã","https://hotels.easyjet.com/hotel/br/barra-beach-house-fortim.en-gb.html?aid=356980"]]},
   {id:"v1", date:"2027-01-03", dow:"Domingo", phase:"volta", from:"pousada", to:"eucl", km:791, h:"9h55", roads:["CE-040","BR-116"],
    plan:[["até 12h","Check-out"],["—","Volta direta, sem paradas turísticas"]], opts:[],
-   hotels:[["Hotel Bastos","nota 8,2 · ~US$ 44 · garagem coberta com poucas vagas","https://www.hoteles.com/en/ho4174521664/hotel-bastos/"]],
+   hotels:[["Hotel Bastos", "nota 8,2 · ~US$ 42 · café e estacionamento grátis, poucas vagas cobertas", "https://www.expedia.com/Euclides-Da-Cunha.dx3000408936"], ["Pousada Oásis do Sertão", "nota 10, mas com 1 avaliação só · garagem coberta, 3 piscinas, café · fica no Povoado Brejinho, fora do centro · recepção só das 8h30 às 17h, combinar chegada à noite", "https://ph.hotels.com/ho3347284160/pousada-oasis-do-sertao"], ["Hotel Mirante", "nota 7,0 · ~R$ 244 · no centro · café · sem estacionamento", "https://www.momondo.com.br/hoteis/euclides-da-cunha"]],
    alert:"Única opção boa em Euclides da Cunha. Sem vaga: durmam em Salgueiro (ver Opções)."},
   {id:"v2", date:"2027-01-04", dow:"Segunda", phase:"volta", from:"eucl", to:"vdc", km:608, h:"8h55", roads:["BR-116"], plan:[], opts:[],
-   hotels:[["ibis Styles Vitória da Conquista","nota 8,8 · café à parte","https://za.hotels.com/ho741123072/ibis-styles-vitoria-da-conquista-vitoria-da-conquista-brazil"]]},
+   hotels:[["Dr. Marinho Apart Hotel", "nota 9,0 (414 avaliações) · ~US$ 39 · café elogiado, estacionamento grátis", "https://www.expedia.com/Vitoria-Da-Conquista-Hotels-Dr-Marinho-Apart-Hotel.h38287385.Hotel-Information"], ["Livramento Palace Hotel", "nota 9,0 (369 avaliações) · ~US$ 48 · restaurante e academia", "https://www.expedia.com/Vitoria-Da-Conquista-Hotels-Livramento-Palace-Hotel.h33997636.Hotel-Information"], ["ibis Styles Vitória da Conquista", "nota 8,8 · ~US$ 51 · estacionamento grátis · café à parte", "https://all.accor.com/hotel/B0H6/index.pt.shtml"], ["ibis Vitória da Conquista", "nota 8,8 · ~US$ 58 · 5 min da BR-415", "https://all.accor.com/hotel/7152/index.pt.shtml"]]},
   {id:"v3", date:"2027-01-05", dow:"Terça", phase:"volta", from:"vdc", to:"gv", km:524, h:"7h25", roads:["BR-116"], plan:[], opts:[],
-   hotels:[["Mirante Hotel","nota 8,6 · ~US$ 54 · na Av. Rio Bahia","https://www.hoteles.com/ho1130263712/mirante-hotel-governador-valadares-brasil"],
-           ["Otto Hotel","nota 8,6 · ~US$ 50 · garagem pequena","https://www.hotwire.com/Governador-Valadares-Hotels-Otto-Hotel.h112056868.Hotel-Information"]]},
+   hotels:[["Mirante Hotel", "nota 8,8 · ~R$ 289 · na BR-116 (Av. Rio Bahia), fácil de sair cedo", "https://www.momondo.com.br/hoteis/governador-valadares/Mirante-Hotel.mhd2877269.ksp"], ["Hotel Polastrelli", "nota 8,1 a 8,8 · ~R$ 142 · café e estacionamento grátis · 2 km do centro", "https://www.momondo.com.br/hoteis/governador-valadares/Hotel-Polastrelli.mhd5547288.ksp"], ["Otto Hotel", "nota 8,6 · ~US$ 51 · café e estacionamento grátis · garagem pequena", "https://www.travelocity.com/Governador-Valadares-Hotels-Otto-Hotel.h112056868.Hotel-Information"], ["Ibituruna Center Hotel", "nota 8,4 · ~US$ 50 · piscina, estacionamento, café", "https://www.momondo.com.br/hoteis/governador-valadares/Ibituruna-Center-Hotel.mhd2571279.ksp"]]},
   {id:"v4", date:"2027-01-06", dow:"Quarta", phase:"volta", from:"gv", to:"sp", km:898, h:"11h50", roads:["BR-381","Fernão Dias"], plan:[["Cedo","Saída de Governador Valadares"],["Noite","Chegada a São Paulo"]], opts:[], hotels:[]}
 ];
 
@@ -367,7 +364,7 @@ function dayList(phase){
       <div class="dc-meta num"><span>${d.km+ex.km} km</span><span>${esc(d.h)}</span>${ex.km?`<span>+ paradas</span>`:""}</div>
       ${d.plan.length?`<ul class="clean sched small">${d.plan.map(p=>`<li><span class="t">${esc(p[0])}</span><span>${esc(p[1])}</span></li>`).join("")}</ul>`:""}
       ${stops.length?`<div class="note"><strong>Paradas opcionais:</strong> ${esc(stops.join(", "))}</div>`:""}
-      ${d.hotels.length?`<div class="note"><strong>${d.to==="pousada"?"Hospedagem":"Dormir"}:</strong> ${esc(d.hotels.map(h=>h[0]).join(" ou "))}</div>`:""}
+      ${d.hotels.length?`<div class="note"><strong>${d.to==="pousada"?"Hospedagem":"Dormir"}:</strong> ${esc(d.hotels[0][0])}${d.hotels.length>1?` e mais ${d.hotels.length-1} opç${d.hotels.length>2?"ões":"ão"}`:""}</div>`:""}
       <span class="dc-go">Abrir o dia, navegar e marcar chegada →</span>
     </a>`;}).join("")}</div>`;
 }
@@ -443,11 +440,14 @@ function viewFortim(){
 }
 function viewOpcoes(){
   const byDay = DAYS.filter(d=>d.opts.length);
-  return `<h2>Paradas opcionais</h2>
+  return `<div class="btns" style="margin-top:14px"><a class="btn" href="#opcoes" data-jump="dormir">Ir para Onde dormir ↓</a></div><h2>Paradas opcionais</h2>
   <p class="note">Marque o que vocês querem fazer. O app recalcula o dia e coloca a parada no Google Maps. Desvios medidos no TomTom.</p>
   <div class="stack">${byDay.map(d=>`<div class="card"><div class="label">${esc(d.dow)} · ${fmtDate(d.date)} · ${esc(P[d.from][2])} → ${esc(P[d.to][2])}</div>${d.opts.map(optRow).join("")}</div>`).join("")}
   <div class="card"><div class="label">Ficaram de fora</div><p class="note" style="margin:0">Serro (+177 km a partir de Diamantina). Vitória da Conquista não tem atração forte à beira da estrada.</p></div>
-  </div>`;
+  </div>
+  <h2 id="dormir" style="margin-top:28px">Onde dormir</h2>
+  <p class="note">De 2 a 5 opções por pernoite, a primeira é a nossa preferida. Notas e preços vistos em sites de reserva em 01/12/2026, muitas vezes para outras datas, e em moedas diferentes. Confirmem na hora de reservar.</p>
+  <div class="stack">${DAYS.filter(d=>d.hotels.length && d.to!=="pousada").map(d=>`<div class="card"><div class="label">Noite de ${fmtDate(d.date)} · ${esc(P[d.to][2])}</div><ul class="clean hotels">${d.hotels.map((h,i)=>`<li><a href="${h[2]}" target="_blank" rel="noopener"><strong>${esc(h[0])}</strong></a>${i===0?' <span class="pill">preferido</span>':''}<div class="note">${esc(h[1])}</div></li>`).join("")}</ul>${d.id==="d4"?'<div class="note">Em Salgueiro só achamos duas opções boas. O Hotel Requinte tem nota 2,0, não recomendo.</div>':''}</div>`).join("")}</div>`;
 }
 
 // ---------- GPS ----------
@@ -487,6 +487,8 @@ document.addEventListener("change", e=>{
 document.addEventListener("click", e=>{
   const d = e.target.closest("[data-done]");
   if(d){ const id=d.dataset.done; done[id]=!done[id]; store.set("done",done); render(); return; }
+  const j = e.target.closest("[data-jump]");
+  if(j){ e.preventDefault(); const t=document.getElementById(j.dataset.jump); if(t) t.scrollIntoView({behavior:"smooth"}); return; }
   const l = e.target.closest("[data-locate]");
   if(l){ locate(l.dataset.locate); }
 });
