@@ -188,14 +188,14 @@ const DAYS = [
    opts:["ico","aracati"],
    hotels:[["Barra Beach House","check-in 14h–22h · sem café da manhã","https://hotels.easyjet.com/hotel/br/barra-beach-house-fortim.en-gb.html?aid=356980"]]},
   {id:"v1", date:"2027-01-03", dow:"Domingo", phase:"volta", from:"pousada", to:"eucl", km:791, h:"9h55", roads:["CE-040","BR-116"],
-   plan:[["até 12h","Check-out"],["—","Volta direta, sem paradas turísticas"]], opts:[],
+   plan:[["6h00","Saída recomendada (check-out vai até 12h)"],["~18h","Chegada a Euclides da Cunha, contando ~2h de paradas"],["—","Volta direta, sem paradas turísticas"]], opts:[],
    hotels:[["Hotel Bastos", "nota 8,2 · ~US$ 42 · café e estacionamento grátis, poucas vagas cobertas", "https://www.expedia.com/Euclides-Da-Cunha.dx3000408936"], ["Pousada Oásis do Sertão", "nota 10, mas com 1 avaliação só · garagem coberta, 3 piscinas, café · fica no Povoado Brejinho, fora do centro · recepção só das 8h30 às 17h, combinar chegada à noite", "https://ph.hotels.com/ho3347284160/pousada-oasis-do-sertao"], ["Hotel Mirante", "nota 7,0 · ~R$ 244 · no centro · café · sem estacionamento", "https://www.momondo.com.br/hoteis/euclides-da-cunha"]],
    alert:"Única opção boa em Euclides da Cunha. Sem vaga: durmam em Salgueiro (ver Opções)."},
-  {id:"v2", date:"2027-01-04", dow:"Segunda", phase:"volta", from:"eucl", to:"vdc", km:608, h:"8h55", roads:["BR-116"], plan:[], opts:[],
+  {id:"v2", date:"2027-01-04", dow:"Segunda", phase:"volta", from:"eucl", to:"vdc", km:608, h:"8h55", roads:["BR-116"], plan:[["7h00","Saída de Euclides da Cunha"],["~18h","Chegada a Vitória da Conquista"]], opts:[],
    hotels:[["Dr. Marinho Apart Hotel", "nota 9,0 (414 avaliações) · ~US$ 39 · café elogiado, estacionamento grátis", "https://www.expedia.com/Vitoria-Da-Conquista-Hotels-Dr-Marinho-Apart-Hotel.h38287385.Hotel-Information"], ["Livramento Palace Hotel", "nota 9,0 (369 avaliações) · ~US$ 48 · restaurante e academia", "https://www.expedia.com/Vitoria-Da-Conquista-Hotels-Livramento-Palace-Hotel.h33997636.Hotel-Information"], ["ibis Styles Vitória da Conquista", "nota 8,8 · ~US$ 51 · estacionamento grátis · café à parte", "https://all.accor.com/hotel/B0H6/index.pt.shtml"], ["ibis Vitória da Conquista", "nota 8,8 · ~US$ 58 · 5 min da BR-415", "https://all.accor.com/hotel/7152/index.pt.shtml"]]},
-  {id:"v3", date:"2027-01-05", dow:"Terça", phase:"volta", from:"vdc", to:"gv", km:524, h:"7h25", roads:["BR-116"], plan:[], opts:[],
+  {id:"v3", date:"2027-01-05", dow:"Terça", phase:"volta", from:"vdc", to:"gv", km:524, h:"7h25", roads:["BR-116"], plan:[["7h00","Saída de Vitória da Conquista"],["~16h30","Chegada a Governador Valadares"]], opts:[],
    hotels:[["Mirante Hotel", "nota 8,8 · ~R$ 289 · na BR-116 (Av. Rio Bahia), fácil de sair cedo", "https://www.momondo.com.br/hoteis/governador-valadares/Mirante-Hotel.mhd2877269.ksp"], ["Hotel Polastrelli", "nota 8,1 a 8,8 · ~R$ 142 · café e estacionamento grátis · 2 km do centro", "https://www.momondo.com.br/hoteis/governador-valadares/Hotel-Polastrelli.mhd5547288.ksp"], ["Otto Hotel", "nota 8,6 · ~US$ 51 · café e estacionamento grátis · garagem pequena", "https://www.travelocity.com/Governador-Valadares-Hotels-Otto-Hotel.h112056868.Hotel-Information"], ["Ibituruna Center Hotel", "nota 8,4 · ~US$ 50 · piscina, estacionamento, café", "https://www.momondo.com.br/hoteis/governador-valadares/Ibituruna-Center-Hotel.mhd2571279.ksp"]]},
-  {id:"v4", date:"2027-01-06", dow:"Quarta", phase:"volta", from:"gv", to:"sp", km:898, h:"11h50", roads:["BR-381","Fernão Dias"], plan:[["Cedo","Saída de Governador Valadares"],["Noite","Chegada a São Paulo"]], opts:[], hotels:[]}
+  {id:"v4", date:"2027-01-06", dow:"Quarta", phase:"volta", from:"gv", to:"sp", km:898, h:"11h50", roads:["BR-381","Fernão Dias"], plan:[["5h00","Saída de Governador Valadares"],["~19h","Chegada a São Paulo, contando ~2h de paradas"]], alert:"Pedágio da BR-381 sem cancela (free flow): com tag é automático; sem tag, pagar em até 30 dias pela placa.", opts:[], hotels:[]}
 ];
 
 const OPTS = {
@@ -455,6 +455,24 @@ const CHECK = [
   ["Viagem","Água, lanches e carregadores no carro"]
 ];
 let checked = store.get("check", {});
+const BUDGET = [
+  ["Combustível","R$ 3.700","~6.100 km (5.732 km de ida e volta pelo TomTom + passeios em Fortim), 11 km/L e R$ 6,50 a 7,00/L.","Estimativa: consumo da Toro carregada e preço da gasolina não confirmados"],
+  ["Pedágios","R$ 170","Ida: Fernão Dias 8 × R$ 3,70 = R$ 29,60 e BR-040 (Capim Branco e talvez Curvelo) R$ 12,10 a 16,60 cada. Volta: BR-381 Valadares–BH R$ 71,10 e Fernão Dias R$ 29,60. Bahia, Pernambuco e Ceará: nenhuma praça ativa encontrada.","Fontes abaixo; pode subir com reajuste de fim de ano"],
+  ["Hotéis de estrada (7 noites)","R$ 3.150","R$ 450 por noite para o casal, com café e estacionamento. Os preços vistos em 29/11 iam de ~R$ 170 a R$ 523, de outras datas.","Estimativa"],
+  ["Comida na estrada (9 dias)","R$ 1.800","~R$ 200 por dia; café incluído na maioria dos hotéis.","Estimativa"],
+  ["Comida em Fortim (11 dias)","R$ 3.700","R$ 330 a 350 por dia, incluindo café da manhã, que a pousada não serve.","Estimativa"],
+  ["Réveillon no Mareh","R$ 2.600","R$ 1.300 por pessoa, open bar, sem jantar.","mareh.com.br, visto em 01/12"],
+  ["Passeios (barco, buggy, Icapuí)","R$ 1.000","Reserva para passeios. Nenhum preço publicado foi achado.","Sem fonte"]
+];
+function budgetHtml(){
+  return `<h2 id="orcamento" style="margin-top:28px">Orçamento do casal</h2>
+  <p class="note">Cerca de R$ 12.500 sem Réveillon e passeios. Com eles, cerca de R$ 16.100. Não inclui a Barra Beach House (já reservada), ceia de Natal, compras e imprevistos.</p>
+  <div class="card"><div class="tablewrap"><table><thead><tr><th>Item</th><th>Valor</th><th>Como chegamos</th></tr></thead><tbody>
+  ${BUDGET.map(b=>`<tr><td>${esc(b[0])}</td><td class="num" style="white-space:nowrap">${esc(b[1])}</td><td>${esc(b[2])}<div class="note">${esc(b[3])}</div></td></tr>`).join("")}
+  <tr><td><strong>Total</strong></td><td class="num" style="white-space:nowrap"><strong>R$ 16.120</strong></td><td>+ saldo da pousada, se houver</td></tr>
+  </tbody></table></div>
+  <div class="note">Pedágios: <a href="https://www.vrum.com.br/aceleradas/2026/05/7417649-pedagio-na-fernao-dias-tem-novo-valor-saiba-quanto-voce-vai-pagar.html" target="_blank" rel="noopener">Fernão Dias (mai/2026)</a> · <a href="https://www.hojeemdia.com.br/minas/viajar-de-bh-a-governador-valadares-passa-a-custar-r-71-10-so-em-pedagios-1.1127944" target="_blank" rel="noopener">BR-381 (ago/2026)</a> · <a href="https://diariodocomercio.com.br/economia/reajuste-pedagio-br-040-bh-goias/" target="_blank" rel="noopener">BR-040 (set/2026)</a> · <a href="https://www.emsampa.com.br/pedba.htm" target="_blank" rel="noopener">BR-116 na Bahia, praças desativadas desde 15/05/2025</a>. O trecho Feira–Salgueiro da BR-116 foi concedido em maio/2026 (<a href="https://www.correio24horas.com.br/bahia/trechos-das-brs-324-e-116-ja-tem-nova-concessionaria-apos-leilao-0526" target="_blank" rel="noopener">Correio</a>); não achei data de início de cobrança.</div></div>`;
+}
 function checklistHtml(){
   const n=CHECK.filter((c,i)=>checked[i]).length;
   return `<h2 id="checklist" style="margin-top:28px">Checklist de preparação</h2>
@@ -517,7 +535,7 @@ function viewFortim(){
 }
 function viewOpcoes(){
   const byDay = DAYS.filter(d=>d.opts.length);
-  return `<div class="btns" style="margin-top:14px"><a class="btn" href="#opcoes" data-jump="dormir">Ir para Onde dormir ↓</a><a class="btn" href="#opcoes" data-jump="checklist">Checklist ↓</a></div><h2>Paradas opcionais</h2>
+  return `<div class="btns" style="margin-top:14px"><a class="btn" href="#opcoes" data-jump="dormir">Ir para Onde dormir ↓</a><a class="btn" href="#opcoes" data-jump="checklist">Checklist ↓</a><a class="btn" href="#opcoes" data-jump="orcamento">Orçamento ↓</a></div><h2>Paradas opcionais</h2>
   <p class="note">Marque o que vocês querem fazer. O app recalcula o dia e coloca a parada no Google Maps. Desvios medidos no TomTom.</p>
   <div class="stack">${byDay.map(d=>`<div class="card"><div class="label">${esc(d.dow)} · ${fmtDate(d.date)} · ${esc(P[d.from][2])} → ${esc(P[d.to][2])}</div>${d.opts.map(optRow).join("")}</div>`).join("")}
   <div class="card"><div class="label">Ficaram de fora</div><p class="note" style="margin:0">Serro (+177 km a partir de Diamantina). Vitória da Conquista não tem atração forte à beira da estrada.</p></div>
@@ -525,7 +543,8 @@ function viewOpcoes(){
   <h2 id="dormir" style="margin-top:28px">Onde dormir</h2>
   <p class="note">De 2 a 5 opções por pernoite, a primeira é a nossa preferida. Notas e preços vistos em sites de reserva em 01/12/2026, muitas vezes para outras datas, e em moedas diferentes. Confirmem na hora de reservar.</p>
   <div class="stack">${DAYS.filter(d=>d.hotels.length && d.to!=="pousada").map(d=>`<div class="card"><div class="label">Noite de ${fmtDate(d.date)} · ${esc(P[d.to][2])}</div><ul class="clean hotels">${d.hotels.map((h,i)=>`<li><a href="${h[2]}" target="_blank" rel="noopener"><strong>${esc(h[0])}</strong></a>${i===0?' <span class="pill">preferido</span>':''}<div class="note">${esc(h[1])}</div></li>`).join("")}</ul>${d.id==="d4"?'<div class="note">Em Salgueiro só achamos duas opções boas. O Hotel Requinte tem nota 2,0, não recomendo.</div>':''}</div>`).join("")}</div>
-  ${checklistHtml()}`;
+  ${checklistHtml()}
+  ${budgetHtml()}`;
 }
 
 // ---------- GPS ----------
