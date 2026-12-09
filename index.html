@@ -223,9 +223,10 @@ const FORTIM_PLAN = [
 
 const PLACES = [
   {k:"pontal", name:"Pontal de Maceió e Mirante do Pôr do Sol", what:"Mirante, falésias, grutas e piscinas naturais na maré baixa. Restaurantes: Canto Verde (ter–dom, 8h30–17h), Pausa Beach Bar, Vila Caiçara, Vila Selvagem.", dist:"~4 km", src:"https://www.opovo.com.br/vidaearte/guia-vidaearte/2024/10/16/onde-passar-o-dia-em-fortim-no-ceara-thiara-montefusco-indica-roteiro.html"},
-  {k:"parajuru", name:"Parajuru", what:"Spot de kite com água flat, dependendo da maré.", dist:"~10 km", src:""},
+  {k:"", name:"Barco no Rio Jaguaribe", what:"Passeio pelo rio, com mangue e vegetação nativa. Barqueiros: Seu Neném (@barco_nataliael) e Iranildo Tomaz (@tomaz_iran) no Instagram. Preço e duração não publicados: combinar direto.", dist:"sai da Barra", src:"https://diariodonordeste.verdesmares.com.br/estilo-de-vida/viagem/fortim-veja-dicas-de-como-chegar-e-o-que-fazer-na-cidade-cearense-1.3549433", foto:"barco Rio Jaguaribe Fortim"},
+  {k:"parajuru", name:"Parajuru", what:"Spot de kite em bancos de areia: água flat e ondas, área maior na maré baixa. Vento E/SE de 15 a 25 nós de junho a janeiro, melhor de agosto a novembro. Não tem restaurante na praia.", dist:"16 km · 20 min", src:"https://www.iksurfmag.com/travel-guides/americas/brazil/parajuru", foto:"Parajuru kitesurf"},
   {k:"aracati", name:"Centro histórico de Aracati", what:"Casario tombado e Museu Jaguaribano.", dist:"17 km · 20 min", src:"https://diariodonordeste.verdesmares.com.br/regiao/memoria-do-museu-restituida-1.603125"},
-  {k:"canoa", name:"Canoa Quebrada", what:"Falésias, dunas, buggy e a rua Broadway.", dist:"~30 km", src:"https://www.viciadaemviajar.com/o-que-fazer-em-fortim/"},
+  {k:"canoa", name:"Canoa Quebrada", what:"Falésias, dunas, buggy e a rua Broadway.", dist:"36 km · 45 min", src:"https://www.viciadaemviajar.com/o-que-fazer-em-fortim/"},
   {k:"pgrossa", name:"Ponta Grossa (Icapuí)", what:"Falésias coloridas, piscinas naturais, mergulho guiado e barco para ver peixe-boi. Bom para dia sem vento. Aquasis (Banco dos Cajuais): qui–dom, 9h–12h e 14h–17h, com agendamento.", dist:"72 km · 1h", src:"https://www.opovo.com.br/vidaearte/turismo/2025/06/23/icapui-ceara-veja-4-locais-imperdiveis-indicados-por-moradores.html"}
 ];
 
@@ -258,6 +259,7 @@ function gmaps(day){
   if(stops.length) u += "&waypoints="+stops.map(ll).join("%7C");
   return u;
 }
+function fotos(q){ return "https://www.google.com/search?tbm=isch&q="+encodeURIComponent(q); }
 function gmapsTo(k){ return "https://www.google.com/maps/dir/?api=1&travelmode=driving&destination="+ll(k); }
 function waze(k){ return "https://waze.com/ul?ll="+ll(k)+"&navigate=yes"; }
 function extra(day){
@@ -309,7 +311,7 @@ function optRow(k){
     <span class="cost">${esc(o.cost)}</span>
     ${o.warn?`<br><span class="warn">${esc(o.warn)}</span>`:""}
     ${o.tel?`<br><span class="note">Tel. ${esc(o.tel)}</span>`:""}
-    <br><a href="${o.src}" target="_blank" rel="noopener" class="note">Fonte</a></span>
+    <br><a href="${o.src}" target="_blank" rel="noopener" class="note">Fonte</a> · <a href="${fotos(o.name+" "+o.where)}" target="_blank" rel="noopener" class="note">Fotos</a></span>
   </label>`;
 }
 function gpsBlock(day){
@@ -383,12 +385,14 @@ function viewDay(id){
 function viewIda(){
   return `<h2>Ida · 19 a 23/12</h2>
   <p class="note">2.911 km e cerca de 37h35 de direção pura, sem paradas. Distâncias e tempos do TomTom, de centro a centro das cidades.</p>
-  ${dayList("ida")}`;
+  ${dayList("ida")}
+  <div class="stack" style="margin-top:12px">${mapCard()}${safetyCard()}</div>`;
 }
 function viewVolta(){
   return `<h2>Volta · 03 a 06/01</h2>
   <p class="note">Volta direta, com 3 pernoites. 2.821 km e cerca de 38h05 de direção.</p>
   ${dayList("volta")}
+  <div class="stack" style="margin-top:12px">${safetyCard()}</div>
   <div class="card" style="margin-top:12px"><div class="label">Plano B</div>
     <p style="margin:0">Se não houver vaga em Euclides da Cunha: Salgueiro, Feira de Santana e Governador Valadares. Total parecido (2.824 km), mas com um dia de 13h15 de Feira a Valadares.</p>
     <div class="tablewrap"><table><thead><tr><th>Dia</th><th>Trecho</th><th>km</th><th>Direção</th></tr></thead><tbody>
@@ -404,8 +408,59 @@ function placesCard(){
     <ul class="clean">${PLACES.map(p=>`<li style="display:flex;flex-direction:column;gap:4px">
       <div class="row"><strong>${esc(p.name)}</strong><span class="note num">${esc(p.dist)}</span></div>
       <span class="note">${esc(p.what)}</span>
-      <div class="btns"><a class="btn sea" href="${gmapsTo(p.k)}" target="_blank" rel="noopener">Ir</a>${p.src?`<a class="btn" href="${p.src}" target="_blank" rel="noopener">Fonte</a>`:""}</div>
-    </li>`).join("")}</ul></div>`;
+      <div class="btns">${p.k?`<a class="btn sea" href="${gmapsTo(p.k)}" target="_blank" rel="noopener">Ir</a>`:""}<a class="btn" href="${fotos(p.foto||p.name)}" target="_blank" rel="noopener">Fotos</a>${p.src?`<a class="btn" href="${p.src}" target="_blank" rel="noopener">Fonte</a>`:""}</div>
+    </li>`).join("")}</ul><div class="note">Distâncias a partir da pousada, de carro, pelo TomTom (09/12/2026). Maré: <a href="https://tidesatlas.com/en/brazil/ceara/fortim/" target="_blank" rel="noopener">tábua para Fortim</a> (previsão por modelo, confirmem com os barqueiros).</div></div>`;
+}
+function mapCard(){
+  const ida=["sp","diam","sal","feira","canudos","salg","pousada"], volta=["pousada","eucl","vdc","gv","sp"];
+  const pts=[...new Set(ida.concat(volta))], k=24, pad=16;
+  const lons=pts.map(p=>P[p][1]), lats=pts.map(p=>P[p][0]);
+  const x0=Math.min(...lons), y0=Math.max(...lats);
+  const X=p=>pad+(P[p][1]-x0)*k, Y=p=>pad+(y0-P[p][0])*k;
+  const W=pad*2+(Math.max(...lons)-x0)*k+110, H=pad*2+(y0-Math.min(...lats))*k;
+  const line=(a,cls)=>`<polyline points="${a.map(p=>X(p).toFixed(1)+","+Y(p).toFixed(1)).join(" ")}" fill="none" ${cls}/>`;
+  const lab={sp:"São Paulo",diam:"Diamantina · 19/12",sal:"Salinas · 20/12",feira:"Feira de Santana · 21/12",canudos:"Canudos",salg:"Salgueiro · 22/12",pousada:"Fortim · 23/12 a 03/01",eucl:"Euclides da Cunha · 03/01",vdc:"Vit. da Conquista · 04/01",gv:"Gov. Valadares · 05/01"};
+  return `<div class="card"><div class="label">Mapa esquemático</div>
+    <svg viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" style="width:100%;max-height:460px" role="img" aria-label="Mapa esquemático da ida e da volta">
+      ${line(volta,'stroke="var(--sea)" stroke-width="3" stroke-dasharray="6 5"')}
+      ${line(ida,'stroke="var(--coral)" stroke-width="3.5" stroke-linejoin="round"')}
+      ${pts.map(p=>`<circle cx="${X(p).toFixed(1)}" cy="${Y(p).toFixed(1)}" r="4" fill="var(--fg)"/><text x="${(X(p)+7).toFixed(1)}" y="${(Y(p)+4).toFixed(1)}" font-size="10" fill="var(--fg)" paint-order="stroke" stroke="var(--surface)" stroke-width="3">${esc(lab[p])}</text>`).join("")}
+    </svg>
+    <div class="note"><span style="color:var(--coral)">━</span> ida (2.911 km) · <span style="color:var(--sea)">┅</span> volta (2.821 km). Linhas retas entre os pernoites, fora de escala de estrada. Para o caminho real, use os botões de navegação de cada dia.</div></div>`;
+}
+function safetyCard(){
+  return `<div class="card"><div class="label">Segurança na estrada</div>
+    <ul class="clean">
+      <li><strong>Cansaço é o risco maior.</strong> A volta tem 9h55, 8h55, 7h25 e 11h50 de direção pura. A PRF recomenda parar a cada 3 horas: troquem de motorista nessas paradas. <a href="https://www.gov.br/prf/pt-br/seguranca-viaria/orientacoes-de-viagem" target="_blank" rel="noopener">PRF</a></li>
+      <li><strong>BR-116 na Bahia.</strong> Foi a rodovia federal com mais acidentes no estado em 2025 (1.010, dados da PRF). <a href="https://www.correio24horas.com.br/bahia/levantamento-mostra-os-trechos-com-mais-mortes-nas-rodovias-federais-da-bahia-veja-lista-0326" target="_blank" rel="noopener">Correio, mar/2026</a></li>
+      <li><strong>Animais na pista.</strong> 88 acidentes com animais nas rodovias federais da Bahia em 2025, com 105 feridos (PRF). À noite, no sertão, reduzam a velocidade e usem farol alto quando der. <a href="https://www.bahianoticias.com.br/noticia/314126-numero-de-feridos-em-acidentes-com-animais-cresce-em-rodovias-baianas-durante-dois-anos" target="_blank" rel="noopener">Bahia Notícias</a></li>
+      <li><strong>Assaltos.</strong> Não achei dado confiável sobre assalto a carro de passeio nesses trechos. Por bom senso: parem em postos grandes e movimentados, não no acostamento, e deixem prancha e malas fora da vista no pernoite.</li>
+      <li><strong>Emergência:</strong> PRF 191.</li>
+    </ul></div>`;
+}
+const CHECK = [
+  ["Documentos","CNH dos dois motoristas e documento do carro (CRLV) em dia"],
+  ["Documentos","Seguro do carro e assistência 24h com cobertura nas estradas do Nordeste (conferir limite de km do guincho)"],
+  ["Carro","Revisão: pneus, óleo, água do radiador, palhetas, faróis (PRF)"],
+  ["Carro","Estepe calibrado, macaco, triângulo e chave de roda (PRF)"],
+  ["Carro","Rack ou capa da prancha bem presos; cadeado para o equipamento"],
+  ["Reservas","Hotéis da estrada: Diamantina, Salinas, Feira, Salgueiro"],
+  ["Reservas","Hotéis da volta: Euclides da Cunha, Vitória da Conquista, Gov. Valadares"],
+  ["Reservas","Ceia de Natal (24/12) e Réveillon (31/12)"],
+  ["Kite","Kites (incluindo o maior, para vento fraco), barra e linhas, prancha, trapézio, leash"],
+  ["Kite","Bomba, kit de reparo de câmara, lycra e protetor solar"],
+  ["Kite","Perguntar à pousada onde lavar e guardar o equipamento"],
+  ["Viagem","Mapas offline do trajeto baixados no Google Maps"],
+  ["Viagem","Compras do café da manhã para a temporada (a pousada não serve)"],
+  ["Viagem","Água, lanches e carregadores no carro"]
+];
+let checked = store.get("check", {});
+function checklistHtml(){
+  const n=CHECK.filter((c,i)=>checked[i]).length;
+  return `<h2 id="checklist" style="margin-top:28px">Checklist de preparação</h2>
+  <p class="note">${n} de ${CHECK.length} itens feitos. Fica salvo neste celular.</p>
+  <div class="card">${CHECK.map((c,i)=>`<label class="opt" for="ck-${i}"><input type="checkbox" id="ck-${i}" data-check="${i}" ${checked[i]?"checked":""}><span><span class="note">${esc(c[0])}</span><br>${esc(c[1])}</span></label>`).join("")}
+  <div class="note">Itens do carro: <a href="https://www.gov.br/prf/pt-br/seguranca-viaria/orientacoes-de-viagem" target="_blank" rel="noopener">orientações de viagem da PRF</a>. Os outros saem do nosso planejamento.</div></div>`;
 }
 function viewFortim(){
   const t = todayISO();
@@ -462,14 +517,15 @@ function viewFortim(){
 }
 function viewOpcoes(){
   const byDay = DAYS.filter(d=>d.opts.length);
-  return `<div class="btns" style="margin-top:14px"><a class="btn" href="#opcoes" data-jump="dormir">Ir para Onde dormir ↓</a></div><h2>Paradas opcionais</h2>
+  return `<div class="btns" style="margin-top:14px"><a class="btn" href="#opcoes" data-jump="dormir">Ir para Onde dormir ↓</a><a class="btn" href="#opcoes" data-jump="checklist">Checklist ↓</a></div><h2>Paradas opcionais</h2>
   <p class="note">Marque o que vocês querem fazer. O app recalcula o dia e coloca a parada no Google Maps. Desvios medidos no TomTom.</p>
   <div class="stack">${byDay.map(d=>`<div class="card"><div class="label">${esc(d.dow)} · ${fmtDate(d.date)} · ${esc(P[d.from][2])} → ${esc(P[d.to][2])}</div>${d.opts.map(optRow).join("")}</div>`).join("")}
   <div class="card"><div class="label">Ficaram de fora</div><p class="note" style="margin:0">Serro (+177 km a partir de Diamantina). Vitória da Conquista não tem atração forte à beira da estrada.</p></div>
   </div>
   <h2 id="dormir" style="margin-top:28px">Onde dormir</h2>
   <p class="note">De 2 a 5 opções por pernoite, a primeira é a nossa preferida. Notas e preços vistos em sites de reserva em 01/12/2026, muitas vezes para outras datas, e em moedas diferentes. Confirmem na hora de reservar.</p>
-  <div class="stack">${DAYS.filter(d=>d.hotels.length && d.to!=="pousada").map(d=>`<div class="card"><div class="label">Noite de ${fmtDate(d.date)} · ${esc(P[d.to][2])}</div><ul class="clean hotels">${d.hotels.map((h,i)=>`<li><a href="${h[2]}" target="_blank" rel="noopener"><strong>${esc(h[0])}</strong></a>${i===0?' <span class="pill">preferido</span>':''}<div class="note">${esc(h[1])}</div></li>`).join("")}</ul>${d.id==="d4"?'<div class="note">Em Salgueiro só achamos duas opções boas. O Hotel Requinte tem nota 2,0, não recomendo.</div>':''}</div>`).join("")}</div>`;
+  <div class="stack">${DAYS.filter(d=>d.hotels.length && d.to!=="pousada").map(d=>`<div class="card"><div class="label">Noite de ${fmtDate(d.date)} · ${esc(P[d.to][2])}</div><ul class="clean hotels">${d.hotels.map((h,i)=>`<li><a href="${h[2]}" target="_blank" rel="noopener"><strong>${esc(h[0])}</strong></a>${i===0?' <span class="pill">preferido</span>':''}<div class="note">${esc(h[1])}</div></li>`).join("")}</ul>${d.id==="d4"?'<div class="note">Em Salgueiro só achamos duas opções boas. O Hotel Requinte tem nota 2,0, não recomendo.</div>':''}</div>`).join("")}</div>
+  ${checklistHtml()}`;
 }
 
 // ---------- GPS ----------
@@ -504,7 +560,9 @@ function render(){
 }
 document.addEventListener("change", e=>{
   const k = e.target.dataset && e.target.dataset.opt;
-  if(k){ chosen[k]=e.target.checked; store.set("opts",chosen); render(); }
+  if(k){ chosen[k]=e.target.checked; store.set("opts",chosen); render(); return; }
+  const c = e.target.dataset && e.target.dataset.check;
+  if(c!=null){ checked[c]=e.target.checked; store.set("check",checked); const y=window.scrollY; render(); window.scrollTo(0,y); }
 });
 document.addEventListener("click", e=>{
   const d = e.target.closest("[data-done]");
