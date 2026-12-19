@@ -135,7 +135,7 @@ a.daycard:active{transform:scale(.99)}
     <div class="eyebrow">Férias de verão · de carro</div>
     <h1>Estrada para Fortim</h1>
     <div class="sub">Cátia e Gil · 19/12/2026 a 06/01/2027</div>
-    <div class="chips"><span class="chip">2.911 km na ida</span><span class="chip">11 noites em Fortim</span><span class="chip">Kite no Canto da Barra</span></div>
+    <div class="chips"><span class="chip">2.936 km na ida</span><span class="chip">11 noites em Fortim</span><span class="chip">Kite no Canto da Barra</span></div>
     <div class="sub" id="clock"></div>
   </div>
   <svg class="waves" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C180,80 360,0 540,30 C720,60 900,10 1080,35 C1260,60 1350,30 1440,40 L1440,80 L0,80 Z"/></svg>
@@ -154,7 +154,7 @@ a.daycard:active{transform:scale(.99)}
 // ---------- Dados do roteiro (TomTom, 29/11/2026) ----------
 const P = {
   sp:[-23.5487,-46.6383,"São Paulo"], diam:[-18.2416,-43.6019,"Diamantina"], sal:[-16.1689,-42.2899,"Salinas"],
-  feira:[-12.2545,-38.9543,"Feira de Santana"], canudos:[-9.9354,-39.0949,"Parque Estadual de Canudos"],
+  feira:[-12.2545,-38.9543,"Feira de Santana"], serrinha:[-11.6624,-39.0086,"Serrinha"], canudos:[-9.9354,-39.0949,"Parque Estadual de Canudos"],
   salg:[-8.0749,-39.1212,"Salgueiro"], pousada:[-4.423067,-37.777641,"Barra Beach House"],
   eucl:[-10.5081,-39.0168,"Euclides da Cunha"], vdc:[-14.8650,-40.8372,"Vitória da Conquista"],
   gv:[-18.8507,-41.9488,"Governador Valadares"],
@@ -174,12 +174,13 @@ const DAYS = [
    plan:[["Manhã","Centro histórico: Catedral, Casa da Chica da Silva, Casa de Juscelino, Mercado Velho"],["~13h","Saída depois do almoço"],["~18h","Chegada a Salinas"]],
    opts:["museu"],
    hotels:[["Master Hotel", "nota 9,0 · café, piscina, estacionamento grátis · não aceita dinheiro", "https://www.expedia.com/Salinas-Hotels-Master-Hotel.h42082330.Hotel-Information"], ["Gran Norte Hotel", "nota 8,8 · café e estacionamento grátis · ~US$ 46", "https://www.hoteis.com/ho858835168/gran-norte-hotel-salinas-brasil/"], ["Hotel Royal", "nota 8,4 · café e estacionamento grátis · restaurante", "https://www.hoteis.com/ho858835168/gran-norte-hotel-salinas-brasil/"], ["Minas Brasil Hotel", "nota 8,2 · café e estacionamento grátis · aceita pet até 10 kg", "https://www.expedia.ie/Salinas-Hotels-Minas-Brasil-Hotel.h44265724.Hotel-Information"]]},
-  {id:"d3", date:"2026-12-21", dow:"Segunda", phase:"ida", from:"sal", to:"feira", km:655, h:"9h20", roads:["BR-251","BR-116"],
-   plan:[["6h00","Saída de Salinas"],["~11h","Passagem por Vitória da Conquista (almoço)"],["~17h30","Chegada a Feira de Santana"]],
+  {id:"d3", date:"2026-12-21", dow:"Segunda", phase:"ida", from:"sal", to:"serrinha", km:727, h:"10h30", roads:["BR-251","BR-116"],
+   plan:[["6h00","Saída de Salinas"],["~11h","Passagem por Vitória da Conquista (almoço)"],["~17h30","Passagem por Feira de Santana"],["~18h30","Chegada a Serrinha (65 km depois de Feira, pela BR-116)"]],
    opts:[],
-   hotels:[["Atmosfera Hotel", "nota 9,0 · R$ 275 a 310 · piscina no terraço, sauna, estacionamento grátis", "https://www.dicasdeviagem.com/hoteis-em-feira-de-santana/"], ["Único Apart Hotel", "nota 8,8 a 9,0 · R$ 247 · piscina, estacionamento grátis, cozinha compacta", "https://www.dicasdeviagem.com/hoteis-em-feira-de-santana/"], ["Portal da Princesa Hotel", "nota 9,0 · R$ 170 a 199 · café, estacionamento grátis · perto da rodoviária", "https://www.dicasdeviagem.com/hoteis-em-feira-de-santana/"], ["NH Feira de Santana", "estacionamento coberto · piscina · nota e preço não verificados", "https://www.nh-hotels.com/pt/hotel/nh-feira-de-santana"]]},
-  {id:"d4", date:"2026-12-22", dow:"Terça", phase:"ida", from:"feira", via:["canudos"], to:"salg", km:494, h:"6h45", roads:["BR-116","BR-235"],
-   plan:[["6h00","Saída de Feira de Santana"],["10h15","Chegada a Canudos (272 km)"],["10h15–12h30","Parque Estadual e Memorial Antônio Conselheiro"],["12h30–13h30","Almoço em Canudos"],["13h30","Saída para Salgueiro (222 km)"],["16h30","Chegada a Salgueiro"]],
+   hotels:[["Hotel Luciana", "nota 7,5 a 7,9 · ~R$ 218 · na BR-116 · estacionamento grátis (reservar a vaga)", "https://www.holiwise.com/stays/br/serrinha_br/hotel-luciana/826954"], ["Hotel Brisa Serrana", "nota 8,8 · ~R$ 178 · centro · estacionamento e café não verificados", "https://www.momondo.com.br/hoteis/serrinha"], ["Serra Plaza Hotel", "nota 7,3 a 8,8 (9 avaliações) · ~R$ 195 · centro, café 7h–10h · SEM estacionamento", "https://nz.hotels.com/ho1560831520/serra-plaza-hotel-serrinha-brazil"]],
+   alert:"Serrinha tem pouca opção boa. Sem vaga: Feira de Santana fica 65 km antes (Atmosfera, Portal da Princesa)."},
+  {id:"d4", date:"2026-12-22", dow:"Terça", phase:"ida", from:"serrinha", via:["canudos"], to:"salg", km:447, h:"5h45", roads:["BR-116","BR-235"],
+   plan:[["6h00","Saída de Serrinha"],["~9h00","Chegada a Canudos (214 km, ~3h)"],["9h00–11h30","Parque Estadual e Memorial Antônio Conselheiro"],["11h30–12h30","Almoço em Canudos"],["12h30","Saída para Salgueiro (232 km, ~2h45)"],["~15h15","Chegada a Salgueiro"]],
    alert:"Horários do parque e do memorial não publicados. Memorial: (75) 3494-2000.",
    opts:["caldas","montesanto"],
    hotels:[["Salgueiro Plaza Hotel", "nota 8,8 · café e estacionamento grátis, piscina infantil · ~US$ 82 · barulho da BR-116", "https://www.expedia.com/Salgueiro.dx3000408937"], ["Hotel Imperador", "nota 8,3 · ~US$ 62 · ao lado da BR-116", "https://www.travelmyth.co.uk/Salgueiro/Hotels"]]},
@@ -331,7 +332,7 @@ function viewHoje(){
     return `<h2>Faltam ${n} dia${n===1?"":"s"} para a estrada</h2>
       <div class="stack">
       <div class="card"><div class="label">Resumo</div>
-        <dl class="kv"><dt>Ida</dt><dd class="num">5 dias · 2.911 km · ~37h35</dd><dt>Fortim</dt><dd>23/12 a 03/01 · Barra Beach House</dd><dt>Volta</dt><dd class="num">4 dias · 2.821 km · ~38h05</dd></dl>
+        <dl class="kv"><dt>Ida</dt><dd class="num">5 dias · 2.936 km · ~37h45</dd><dt>Fortim</dt><dd>23/12 a 03/01 · Barra Beach House</dd><dt>Volta</dt><dd class="num">4 dias · 2.821 km · ~38h05</dd></dl>
       </div>
       <div class="label">Primeiro dia</div>
       ${dayDetail(DAYS[0],false)}
@@ -384,7 +385,7 @@ function viewDay(id){
 }
 function viewIda(){
   return `<h2>Ida · 19 a 23/12</h2>
-  <p class="note">2.911 km e cerca de 37h35 de direção pura, sem paradas. Distâncias e tempos do TomTom, de centro a centro das cidades.</p>
+  <p class="note">2.936 km e cerca de 37h45 de direção pura, sem paradas. Distâncias e tempos do TomTom, de centro a centro das cidades.</p>
   ${dayList("ida")}
   <div class="stack" style="margin-top:12px">${mapCard()}${safetyCard()}</div>`;
 }
@@ -412,21 +413,21 @@ function placesCard(){
     </li>`).join("")}</ul><div class="note">Distâncias a partir da pousada, de carro, pelo TomTom (09/12/2026). Maré: <a href="https://tidesatlas.com/en/brazil/ceara/fortim/" target="_blank" rel="noopener">tábua para Fortim</a> (previsão por modelo, confirmem com os barqueiros).</div></div>`;
 }
 function mapCard(){
-  const ida=["sp","diam","sal","feira","canudos","salg","pousada"], volta=["pousada","eucl","vdc","gv","sp"];
+  const ida=["sp","diam","sal","serrinha","canudos","salg","pousada"], volta=["pousada","eucl","vdc","gv","sp"];
   const pts=[...new Set(ida.concat(volta))], k=24, pad=16;
   const lons=pts.map(p=>P[p][1]), lats=pts.map(p=>P[p][0]);
   const x0=Math.min(...lons), y0=Math.max(...lats);
   const X=p=>pad+(P[p][1]-x0)*k, Y=p=>pad+(y0-P[p][0])*k;
   const W=pad*2+(Math.max(...lons)-x0)*k+110, H=pad*2+(y0-Math.min(...lats))*k;
   const line=(a,cls)=>`<polyline points="${a.map(p=>X(p).toFixed(1)+","+Y(p).toFixed(1)).join(" ")}" fill="none" ${cls}/>`;
-  const lab={sp:"São Paulo",diam:"Diamantina · 19/12",sal:"Salinas · 20/12",feira:"Feira de Santana · 21/12",canudos:"Canudos",salg:"Salgueiro · 22/12",pousada:"Fortim · 23/12 a 03/01",eucl:"Euclides da Cunha · 03/01",vdc:"Vit. da Conquista · 04/01",gv:"Gov. Valadares · 05/01"};
+  const lab={sp:"São Paulo",diam:"Diamantina · 19/12",sal:"Salinas · 20/12",serrinha:"Serrinha · 21/12",canudos:"Canudos",salg:"Salgueiro · 22/12",pousada:"Fortim · 23/12 a 03/01",eucl:"Euclides da Cunha · 03/01",vdc:"Vit. da Conquista · 04/01",gv:"Gov. Valadares · 05/01"};
   return `<div class="card"><div class="label">Mapa esquemático</div>
     <svg viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" style="width:100%;max-height:460px" role="img" aria-label="Mapa esquemático da ida e da volta">
       ${line(volta,'stroke="var(--sea)" stroke-width="3" stroke-dasharray="6 5"')}
       ${line(ida,'stroke="var(--coral)" stroke-width="3.5" stroke-linejoin="round"')}
       ${pts.map(p=>`<circle cx="${X(p).toFixed(1)}" cy="${Y(p).toFixed(1)}" r="4" fill="var(--fg)"/><text x="${(X(p)+7).toFixed(1)}" y="${(Y(p)+4).toFixed(1)}" font-size="10" fill="var(--fg)" paint-order="stroke" stroke="var(--surface)" stroke-width="3">${esc(lab[p])}</text>`).join("")}
     </svg>
-    <div class="note"><span style="color:var(--coral)">━</span> ida (2.911 km) · <span style="color:var(--sea)">┅</span> volta (2.821 km). Linhas retas entre os pernoites, fora de escala de estrada. Para o caminho real, use os botões de navegação de cada dia.</div></div>`;
+    <div class="note"><span style="color:var(--coral)">━</span> ida (2.936 km) · <span style="color:var(--sea)">┅</span> volta (2.821 km). Linhas retas entre os pernoites, fora de escala de estrada. Para o caminho real, use os botões de navegação de cada dia.</div></div>`;
 }
 function safetyCard(){
   return `<div class="card"><div class="label">Segurança na estrada</div>
@@ -445,7 +446,7 @@ const CHECK = [
   ["Carro","Estepe calibrado, macaco, triângulo e chave de roda (PRF)"],
   ["Carro","Rack ou capa da prancha bem presos; cadeado para o equipamento"],
   ["Carro","Tag de pedágio: a BR-381 (Valadares–BH) não tem cancela"],
-  ["Reservas","Hotéis da estrada: Diamantina, Salinas, Feira, Salgueiro"],
+  ["Reservas","Hotéis da estrada: Diamantina, Salinas, Serrinha, Salgueiro"],
   ["Reservas","Hotéis da volta: Euclides da Cunha, Vitória da Conquista, Gov. Valadares"],
   ["Reservas","Ceia de Natal (24/12) e Réveillon (31/12)"],
   ["Kite","Kites (incluindo o maior, para vento fraco), barra e linhas, prancha, trapézio, leash"],
